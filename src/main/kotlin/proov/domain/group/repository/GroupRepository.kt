@@ -56,6 +56,12 @@ interface GroupRepository : JpaRepository<Group, String> {
     fun findLockedById(
         groupId: String,
     ): Group?
+
+    @Lock(LockModeType.PESSIMISTIC_READ)
+    @Query("select g from Group g where g.id = :groupId")
+    fun findSharedById(
+        groupId: String,
+    ): Group?
 }
 
 interface InviteCodeInfo {
